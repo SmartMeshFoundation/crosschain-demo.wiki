@@ -70,9 +70,9 @@ type TransferData struct {
 	Initiator      string   `json:"initiator_address"`
 	Target         string   `json:"target_address"`
 	Token          string   `json:"token_address"`
-	Amount        *big.Int `json:"amount"`
+	Amount         *big.Int `json:"amount"`
 	Secret         string   `json:"secret"`
-	Fee           *big.Int `json:"fee"`
+	Fee            *big.Int `json:"fee"`
         IsDirect       bool     `json:"is_direct"`
 }
 ```
@@ -93,7 +93,7 @@ type TransferData struct {
 	Initiator         string   `json:"initiator_address"`
 	Target            string   `json:"target_address"`
 	Token             string   `json:"token_address"`
-	Amount           *big.Int `json:"amount"`
+	Amount            *big.Int `json:"amount"`
         LockSecretHash    string   `json:"lock_secret_hash"`
         Expiration        uint64  //相对于当前块还有多少块过期
 }
