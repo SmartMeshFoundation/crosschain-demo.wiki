@@ -32,36 +32,7 @@
 
 ### 时序图
 
-```mermaid
-sequenceDiagram
-    participant ae as  Alice's Exchange
-    participant al as Alice's Lnd
-    participant as as Alice's SmartRaiden
-    participant space
-    participant bs as Bob's SmartRaiden
-    participant bl as Bob's Lnd
-    participant be as Bob's Exchange
-    
-    be->>ae:可以用我的100SMT 换你的1个 BTC?
-    ae->>be:没问题
-    be->>bs: send Transfer to Alice ,Secret,100,SMT
-    be->>bl: 准备好接收金额为1BTC,密码为 Secret 的交易
-    bs->>as: MediatedTransfer(Secret,100SMT,from Bob to Alice,Expiration=600)
-    as->>ae:收到了有效的 MediatedTransfer
-    ae->>al:向bob发起闪电网络交易(1BTC,secertHash,Expiration=10Block)
-    al->>bl:send payment to bob(1BTC,secertHash,Expiration=10Block)
-    bl->>al:凭 Secret 换回1BTC
-    bl->>be: 收到了有效的 HTLC
-    loop bob wait
-        be->>be: 收到了来自 Alice 的1BTC?
-    end    
-    be->>bs:响应来自Alice's SmartRaiden 的 SecretRequest
-    bs->>as: send secret to Alice,开始正常雷电交易
-    loop alice wait
-        al->>al: 是否收到了 Secret( 包括链上注册的密码)
-    end
-    ae->>as: 注册密码
-```
+![](https://raw.githubusercontent.com/SmartMeshFoundation/Atmosphere/master/docs/images/CrossChainAtomicExchange.png)
 
 ### SmartRaiden 接口设计
 
