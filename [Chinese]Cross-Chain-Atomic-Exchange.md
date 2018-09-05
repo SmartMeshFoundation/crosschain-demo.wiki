@@ -71,9 +71,9 @@ type TransferData struct {
 	Target         string   `json:"target_address"`
 	Token          string   `json:"token_address"`
 	Amount         *big.Int `json:"amount"`
-	Secret       string   `json:"secret"`
+	Secret         string   `json:"secret"`
 	Fee            *big.Int `json:"fee"`
-    IsDirect       bool     `json:"is_direct"`
+        IsDirect       bool     `json:"is_direct"`
 }
 ```
 
@@ -90,12 +90,12 @@ type TransferData struct {
   GET /api/1/getunfinishedreceivedtransfer/:tokenaddress/:locksecrethash
 ```go   
    type TransferData struct {
-	Initiator      string   `json:"initiator_address"`
-	Target         string   `json:"target_address"`
-	Token          string   `json:"token_address"`
-	Amount         *big.Int `json:"amount"`
-    LockSecretHash       string   `json:"lock_secret_hash"`
-    Expiration uint64  //相对于当前块还有多少块过期
+	Initiator         string   `json:"initiator_address"`
+	Target            string   `json:"target_address"`
+	Token             string   `json:"token_address"`
+	Amount            *big.Int `json:"amount"`
+        LockSecretHash    string   `json:"lock_secret_hash"`
+        Expiration        uint64  //相对于当前块还有多少块过期
 }
 ```
 4. 注册密码
