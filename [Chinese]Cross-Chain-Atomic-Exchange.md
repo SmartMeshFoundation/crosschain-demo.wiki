@@ -35,10 +35,10 @@ sequenceDiagram
     participant ae as  Alice's Exchange
     participant al as Alice's Lnd
     participant as as Alice's SmartRaiden
-   participant space
+    participant space
     participant bs as Bob's SmartRaiden
     participant bl as Bob's Lnd
-     participant be as Bob's Exchange
+    participant be as Bob's Exchange
     
     be->>ae:可以用我的100SMT 换你的1个 BTC?
     ae->>be:没问题
@@ -85,7 +85,7 @@ type TransferData struct {
       "token_address":"0xbbbbb",
   }
   ```
-    设置交易发起方对应的这个 SecretRequest 允许响应
+   设置交易发起方对应的这个 SecretRequest 允许响应
 
 3. 查询未完成收到交易
   GET /api/1/getunfinishedreceivedtransfer/:tokenaddress/:locksecrethash
