@@ -20,12 +20,14 @@
   ##### 2.3 收到以后,允许自己的 SmartRaiden 响应 SecretRequest
   * -->通过/api/1/allowrevealsecret 接口
 #### 3. Alice 的ExChange 服务
-  ##### 3.1 Alice 在 SmartRaiden 上等待是否收到了来自 Bob 的100个 SMT交易 
+##### 3.1 Alice 在 SmartRaiden 上等待是否收到了来自 Bob 的100个 SMT交易 
 * -->通过/api/1/getunfinishedreceivedtransfer/:tokenaddress/:locksecrethash接口轮询
-  ##### 3.2 一旦收到, Alice 校验该交易是否有效,比如 Expiration 时间是否足够,必须大于125分钟(500Spectrum 块)
-  ##### 3.3 如果都一致,那么通过向自己的 Lnd 注册这个 PaymentReq,并指定过期时间为100分钟,secretHash
+
+##### 3.2 一旦收到, Alice 校验该交易是否有效,比如 Expiration 时间是否足够,必须大于125分钟(500Spectrum 块)
+##### 3.3 如果都一致,那么通过向自己的 Lnd 注册这个 PaymentReq,并指定过期时间为100分钟,secretHash
 * -->SendPaymentSync 接口
-  ##### 3.5 检测 Lnd 是否收到了密码,如果收到了,立即向 自己的SmartRaiden 注册密码 
+
+##### 3.4 检测 Lnd 是否收到了密码,如果收到了,立即向 自己的SmartRaiden 注册密码 
 * -->根据 SendPaymentSync 的返回得到密码,调用/api/1/registersecret注册密码
 
 ### 时序图
