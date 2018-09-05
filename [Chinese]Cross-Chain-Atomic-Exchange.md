@@ -1,4 +1,4 @@
-# smartraiden 和 lighting network 进行跨链原子资产交换
+# SmartRaiden 和 Lighting Network 进行跨链原子资产交换
 
 
 ### 问题
@@ -34,9 +34,9 @@
 sequenceDiagram
     participant ae as  Alice's Exchange
     participant al as Alice's Lnd
-    participant as as Alice's smartraiden
+    participant as as Alice's SmartRaiden
    participant space
-    participant bs as Bob's smartraiden
+    participant bs as Bob's SmartRaiden
     participant bl as Bob's Lnd
      participant be as Bob's Exchange
     
@@ -53,7 +53,7 @@ sequenceDiagram
     loop bob wait
         be->>be: 收到了来自 Alice 的1BTC?
     end    
-    be->>bs:响应来自Alice's smartraiden 的 SecretRequest
+    be->>bs:响应来自Alice's SmartRaiden 的 SecretRequest
     bs->>as: send secret to Alice,开始正常雷电交易
     loop alice wait
         al->>al: 是否收到了 Secret( 包括链上注册的密码)
@@ -61,7 +61,7 @@ sequenceDiagram
     ae->>as: 注册密码
 ```
 
-### smartraiden 接口设计
+### SmartRaiden 接口设计
 
 1. 发起交易
   POST /api/1/transfer/:token/:receipt
