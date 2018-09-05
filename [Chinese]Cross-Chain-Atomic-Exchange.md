@@ -85,7 +85,7 @@ type TransferData struct {
       "token_address":"0xbbbbb",
   }
   ```
-   设置交易发起方对应的这个 SecretRequest 允许响应
+    设置交易发起方对应的这个 SecretRequest 允许响应
 
 3. 查询未完成收到交易
   GET /api/1/getunfinishedreceivedtransfer/:tokenaddress/:locksecrethash
