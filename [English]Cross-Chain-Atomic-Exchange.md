@@ -51,7 +51,7 @@ As to Bob, his private key on SmartRaiden node is `SB_Priv`, public key is `SB`.
 
 ### Sequence Diagram
 
-![](https://raw.githubusercontent.com/SmartMeshFoundation/Atmosphere/master/docs/images/CrossChainAtomicExchange.png)
+![](https://raw.githubusercontent.com/SmartMeshFoundation/Atmosphere/master/docs/images/en_CrossChainAtomicExchange.png)
 
 ### Interface Design of SmartRaiden
 
