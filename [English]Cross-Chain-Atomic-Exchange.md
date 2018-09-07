@@ -29,7 +29,7 @@ As to Bob, his private key on SmartRaiden node is `SB_Priv`, public key is `SB`.
 
     - Round-Robin API `listinvoices` 
 
-- After receiving that, Bob allows his own SmartRaiden node responds to `SecretRequest`.
+- After receiving that, Bob allows his own SmartRaiden node responds to Alice's `SecretRequest`.
 
     - Via `/api/1/allowrevealsecret` API
 
