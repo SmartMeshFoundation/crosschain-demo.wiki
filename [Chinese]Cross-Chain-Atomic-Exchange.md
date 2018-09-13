@@ -1,5 +1,101 @@
 # SmartRaiden 和 Lighting Network 进行跨链原子资产交换
 
+### 准备步骤
+
+#### SmartRaiden
+在本地搭建一个Bob和Alice的环境，让他们建立通道。假设你已经安装好了 `go` `geth` `Spectrum`,如果没有请参考[安装说明](https://smartraiden.readthedocs.io/en/latest/installation_guide/)
+
+##### 连接Spectrum测试链
+
+连接Spectrum的测试链`testnet`
+```
+geth  --datadir=. --testnet --syncmode full     --ws --wsapi  "eth,admin,web3,net,debug,personal"   --rpc  --rpccorsdomain "*" --rpcapi "eth,admin,web3,net,debug,personal"   --wsaddr "0.0.0.0" --rpcaddr "0.0.0.0"   --wsorigins "*"
+
+```
+
+##### 启动节点
+启动两个节点，分别是`Alice`和`Bob`
+启动`Alice`
+```
+smartraiden --datadir=.smartraiden --api-address=0.0.0.0:5001 --listen-address=127.0.0.1:400001 --address="0x69c5621db8093ee9a26cc2e253f929316e6e5b92" --keystore-path ~/.ethereum/keystore  -password-file /file --eth-rpc-endpoint ws://127.0.0.1:18546 
+```
+启动`Bob`
+```
+smartraiden --datadir=.smartraiden --api-address=0.0.0.0:5002 --listen-address=127.0.0.1:40002 --address="0x31ddac67e610c22d19e887fb1937bee3079b56cd" --keystore-path ~/.ethereum/keystore --password-file /file --eth-rpc-endpoint ws://127.0.0.1:18546  
+```
+### Lnd
+本地建议一个Bob和Alice的环境，让他们建立通道。
+#### 连接Btcd测试链
+默认你已经安装好了`btcd`和`lnd`，如果没有请参考[安装说明](https://dev.lightning.community/guides/installation/)
+
+运行btcd,打开终端，然后运行
+```
+btcd --txindex --testnet --rpcuser=kek --rpcpass=kek
+```
+- `txindex`是必须的，以便`lnd`客户端能够从中查询历史交易`btcd`
+- `testnet` 指定我们正在使用的`testnet`网络
+- `rpcuser`和`rpcpass` 设置用于对`btcd`实例进行身份验证的默认密码
+
+##### 启动节点
+启动两个节点，分别是`Alice`和`Bob`
+启动`Alice`
+```
+lnd --rpclisten=localhost:10001 --listen=localhost:10011 --restlisten=localhost:8001 --datadir=data --logdir=log --debuglevel=info --bitcoin.testnet --bitcoin.active --bitcoin.node=btcd --btcd.rpcuser=kek --btcd.rpcpass=kek 
+
+```
+- `rpclisten`：host：侦听RPC服务器的端口。这是应用程序与之通信的主要方式lnd
+- `listen`：host：侦听传入P2P连接的端口。这是在网络层面，不同于Lightning频道网络和比特币/ Litcoin网络本身。
+- `restlisten`：host：port，公开REST api，用于与lndHTTP 进行交互。例如，您可以通过向GET请求获取Alice的频道余额localhost:8001/v1/channels。
+- `datadir`：lnd将存储数据的目录
+- `logdir`：记录输出的目录。
+- `debuglevel`：所有子系统的日志记录级别。可以设置为 trace，debug，info，warn，error，critical。
+- `bitcoin.testnet`t：指定是否使用simnet或testnet
+- `bitcoin.active`：指定比特币处于活动状态。还可以包括 --litecoin.active激活Litecoin。
+- `bitcoin.node=btcd`：使用btcd完整节点与区块链连接。请注意，使用Litecoin时，选项是--litecoin.node=btcd。
+- `btcd.rpcuser和--btcd.rpcpass`：btcd实例的用户名和密码。请注意，使用Litecoin时，选项为--ltcd.rpcuser 和--ltcd.rpcpass
+
+启动`Bob`
+```
+lnd --rpclisten=localhost:10002 --listen=localhost:10012--restlisten=localhost:8002 --datadir=data --logdir=log --debuglevel=info --bitcoin.testnet --bitcoin.active --bitcoin.node=btcd --btcd.rpcuser=kek --btcd.rpcpass=kek 
+```
+为了不必每次都输入一堆命令，可以修改配置文件`lnd.conf`
+- MacOS:`lnd.conf`位于：`/Users/[username]/Library/Application\ Support/Lnd/lnd.conf`
+- Linux:`~/.lnd/lnd.conf`
+
+```
+datadir=data
+logdir=log
+debuglevel=info
+debughtlc=true
+
+bitcoin.active=1
+bitcoin.testnet=1
+bitcoin.node=btcd
+btcd.rpchost=localhost
+btcd.rpcuser=kek
+btcd.rpcpass=kek
+```
+现在启动Alice节点我们只需要输入
+```
+lnd --rpclisten=localhost:10001 --listen=localhost:10011 --restlisten=localhost:8001
+```
+重新打开新的终端，创建`Alice`钱包密码
+```
+lncli --rpcserver=localhost:10001 --macaroonpath=data/admin.macaroon create
+```
+为了避免每次都输入`--rpcserver=localhost:1000X`和`--macaroonpath`标记,可以设置一些别名
+
+```
+alias lncli-alice="lncli --rpcserver=localhost:10001 --macaroonpath=data/admin.macaroon"
+alias lncli-bob="lncli --rpcserver=localhost:10002 --macaroonpath=data/admin.macaroon"
+```
+`Bob`创建钱包同上
+
+此时`Alice`和`Bob`就可以创建通道了，详细教程请参考[lnd api](https://api.lightning.community/rest/index.html).
+到这里我们为了进行SmartRaiden 和 Lighting Network 进行跨链原子资产交换的准备工作就已经完成了，具体的实现方法如下。
+
+
+
 
 ### 问题
 1. Alice 在某个信息发布网站上发布信息,希望用1个 BTC 置换100个 SMT
