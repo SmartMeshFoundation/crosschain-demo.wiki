@@ -1,9 +1,9 @@
-# SmartRaiden 和 Lighting Network 进行跨链原子资产交换
+# Photon 和 Lighting Network 进行跨链原子资产交换
 
 ### 准备步骤
 
-#### SmartRaiden
-在本地搭建一个Bob和Alice的环境，让他们建立通道。假设你已经安装好了 `go` `geth` `Spectrum`,如果没有请参考[安装说明](https://smartraiden.readthedocs.io/en/latest/installation_guide/)
+#### Photon
+在本地搭建一个Bob和Alice的环境，让他们建立通道。假设你已经安装好了 `go` `geth` `Spectrum`,如果没有请参考[安装说明](https://photonnetwork.readthedocs.io/en/latest/installation_guide/)
 
 ##### 连接Spectrum测试链
 
@@ -17,11 +17,11 @@ geth  --datadir=. --testnet --syncmode full     --ws --wsapi  "eth,admin,web3,ne
 启动两个节点，分别是`Alice`和`Bob`
 启动`Alice`
 ```
-smartraiden --datadir=.smartraiden --api-address=0.0.0.0:5001 --listen-address=127.0.0.1:400001 --address="0x69c5621db8093ee9a26cc2e253f929316e6e5b92" --keystore-path ~/.ethereum/keystore  -password-file /file --eth-rpc-endpoint ws://127.0.0.1:18546 
+photon --datadir=.photon --api-address=0.0.0.0:5001 --listen-address=127.0.0.1:400001 --address="0x69c5621db8093ee9a26cc2e253f929316e6e5b92" --keystore-path ~/.ethereum/keystore  -password-file /file --eth-rpc-endpoint ws://127.0.0.1:18546 
 ```
 启动`Bob`
 ```
-smartraiden --datadir=.smartraiden --api-address=0.0.0.0:5002 --listen-address=127.0.0.1:40002 --address="0x31ddac67e610c22d19e887fb1937bee3079b56cd" --keystore-path ~/.ethereum/keystore --password-file /file --eth-rpc-endpoint ws://127.0.0.1:18546  
+photon --datadir=.photon --api-address=0.0.0.0:5002 --listen-address=127.0.0.1:40002 --address="0x31ddac67e610c22d19e887fb1937bee3079b56cd" --keystore-path ~/.ethereum/keystore --password-file /file --eth-rpc-endpoint ws://127.0.0.1:18546  
 ```
 ### Lnd
 本地建议一个Bob和Alice的环境，让他们建立通道。
@@ -92,7 +92,7 @@ alias lncli-bob="lncli --rpcserver=localhost:10002 --macaroonpath=data/admin.mac
 `Bob`创建钱包同上
 
 此时`Alice`和`Bob`就可以创建通道了，详细教程请参考[lnd api](https://api.lightning.community/rest/index.html).
-到这里我们为了进行SmartRaiden 和 Lighting Network 进行跨链原子资产交换的准备工作就已经完成了，具体的实现方法如下。
+到这里我们为了进行photon 和 Lighting Network 进行跨链原子资产交换的准备工作就已经完成了，具体的实现方法如下。
 
 
 
@@ -105,32 +105,32 @@ alias lncli-bob="lncli --rpcserver=localhost:10002 --macaroonpath=data/admin.mac
 ### 实现方法
 
 #### 1. Bob和 Alice 分别启动自己的 ExChange 服务
-   Exchange 服务会启动响应的SmartRaiden和Lnd
-  假设 Alice 在SmartRaiden的节点使用的私钥为 SA_Priv, 公钥为 SA, 在 Lnd 节点使用的私钥为 LA_Priv, 公钥为 LA
-  假设 Bob 在 SmartRaiden 节点使用的私钥为 SB_Priv, 公钥为 SB, 在 Lnd 节点使用的私钥为 LB_Priv, 公钥为 LB
+   Exchange 服务会启动响应的photon和Lnd
+  假设 Alice 在photon的节点使用的私钥为 SA_Priv, 公钥为 SA, 在 Lnd 节点使用的私钥为 LA_Priv, 公钥为 LA
+  假设 Bob 在 photon 节点使用的私钥为 SB_Priv, 公钥为 SB, 在 Lnd 节点使用的私钥为 LB_Priv, 公钥为 LB
 #### 2. Bob 的Exchange服务
   ##### 2.1 Bob发起交易,指定Secret,金额为100,token 为 SMT,接收方为 SA
   * -->调用 Transfer 接口
   ##### 2.2 Bob等待是否收到一个金额为1BTC,密码 hash 为 Sha256(Secret),  
   * -->通过 listinvoices接口轮询
-  ##### 2.3 收到以后,允许自己的 SmartRaiden 响应 SecretRequest
+  ##### 2.3 收到以后,允许自己的 photon 响应 SecretRequest
   * -->通过/api/1/allowrevealsecret 接口
 #### 3. Alice 的ExChange 服务
-##### 3.1 Alice 在 SmartRaiden 上等待是否收到了来自 Bob 的100个 SMT交易 
+##### 3.1 Alice 在 photon 上等待是否收到了来自 Bob 的100个 SMT交易 
 * -->通过/api/1/getunfinishedreceivedtransfer/:tokenaddress/:locksecrethash接口轮询
 
 ##### 3.2 一旦收到, Alice 校验该交易是否有效,比如 Expiration 时间是否足够,必须大于125分钟(500Spectrum 块)
 ##### 3.3 如果都一致,那么通过向自己的 Lnd 注册这个 PaymentReq,并指定过期时间为100分钟,secretHash
 * -->SendPaymentSync 接口
 
-##### 3.4 检测 Lnd 是否收到了密码,如果收到了,立即向 自己的SmartRaiden 注册密码 
+##### 3.4 检测 Lnd 是否收到了密码,如果收到了,立即向 自己的photon 注册密码 
 * -->根据 SendPaymentSync 的返回得到密码,调用/api/1/registersecret注册密码
 
 ### 时序图
 
 ![](https://raw.githubusercontent.com/SmartMeshFoundation/Atmosphere/master/docs/images/CrossChainAtomicExchange.png)
 
-### SmartRaiden 接口设计
+### photon 接口设计
 
 1. 发起交易
   POST /api/1/transfer/:token/:receipt
