@@ -1,7 +1,7 @@
 # Cross-Chain Atomic Exchange
 ***
 
-## Cross-Chain Atomic Assets Exchange between SmartRaiden and Lightning Network
+## Cross-Chain Atomic Assets Exchange between Photon and Lightning Network
 *** 
 
 ### Background
@@ -13,11 +13,11 @@
 
 1. Alice and Bob starts up their own Exchange Service, respectively.
 
-This Exchange Service will start responding SmartRaiden and Lnd. 
+This Exchange Service will start responding Photon and Lnd. 
 
-Assume that private key Alice uses on SmartRaiden node is `SA_Priv`, public key is `SA`, and `LA_Priv` is private key she usees on Lnd, public key is `LA`. 
+Assume that private key Alice uses on Photon node is `SA_Priv`, public key is `SA`, and `LA_Priv` is private key she usees on Lnd, public key is `LA`. 
 
-As to Bob, his private key on SmartRaiden node is `SB_Priv`, public key is `SB`. On the Lnd, his private key is `LB_Priv`, public key is `LB`. 
+As to Bob, his private key on Photon node is `SB_Priv`, public key is `SB`. On the Lnd, his private key is `LB_Priv`, public key is `LB`. 
 
 2. Exchange Service of Bob
 
@@ -29,13 +29,13 @@ As to Bob, his private key on SmartRaiden node is `SB_Priv`, public key is `SB`.
 
     - Round-Robin API `listinvoices` 
 
-- After receiving that, Bob allows his own SmartRaiden node responds to Alice's `SecretRequest`.
+- After receiving that, Bob allows his own Photon node responds to Alice's `SecretRequest`.
 
     - Via `/api/1/allowrevealsecret` API
 
 3. Exchange Service of Alice
 
-- Alice's SmartRaiden node waits for a 100 SMT tranfer. 
+- Alice's Photon node waits for a 100 SMT tranfer. 
 
     - Via `/api/1/getunfinishedreceivedtransfer/:tokenaddress/:locksecrethash`
 
@@ -45,15 +45,15 @@ As to Bob, his private key on SmartRaiden node is `SB_Priv`, public key is `SB`.
 
     - `SendPaymentSync` API
 
-- Alice checks that whether Lnd gets secret from Bob's Lnd. If so, she immediately register this secret on her own SmartRaiden.
+- Alice checks that whether Lnd gets secret from Bob's Lnd. If so, she immediately register this secret on her own Photon.
 
     - Get the secret by `SendPaymentSync` and register secret by `/api/1/registersecret`. 
 
 ### Sequence Diagram
 
-![](https://raw.githubusercontent.com/SmartMeshFoundation/Atmosphere/master/docs/images/en_CrossChainAtomicExchange.png)
+![](https://raw.githubusercontent.com/SmartMeshFoundation/crosschain-demo/master/docs/images/en_CrossChainAtomicExchange.png)
 
-### Interface Design of SmartRaiden
+### Interface Design of Photon
 
 1. Start up Transfer 
 `POST /api/1/transfer/:token/:receipt` 
