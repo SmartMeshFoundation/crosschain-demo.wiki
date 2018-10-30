@@ -128,7 +128,7 @@ alias lncli-bob="lncli --rpcserver=localhost:10002 --macaroonpath=data/admin.mac
 
 ### 时序图
 
-![](https://raw.githubusercontent.com/SmartMeshFoundation/crosschain-demo/master/docs/images/CrossChainAtomicExchange.png)
+![]https://raw.githubusercontent.com/SmartMeshFoundation/crosschain-demo/master/docs/images/CrossChainAtomicExchange.png)
 
 ### photon 接口设计
 
